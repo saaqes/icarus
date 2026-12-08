@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100c09">
   <meta name="description" content="Guía de ICARUS Browser 0.2.13 para Windows y Android. Identifica el archivo correcto, comprueba su integridad y consulta los pasos de instalación.">
+  <link rel="canonical" href="https://saaqes.github.io/icarus/src/site/guia-instalacion/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Guía de instalación · ICARUS Browser">
+  <meta property="og:description" content="Instalación en Windows y Android, verificación de archivos y solución de problemas.">
+  <meta property="og:url" content="https://saaqes.github.io/icarus/src/site/guia-instalacion/">
+  <meta property="og:image" content="https://saaqes.github.io/icarus/src/site/assets/img/icarus-logo.webp">
   <title>Guía de instalación · ICARUS Browser</title>
   <link rel="icon" href="../assets/img/favicon.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -69,12 +75,33 @@
     details p { margin-top: .7rem; color: var(--muted); }
     pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #100c09; padding: .85rem; }
     .deriv { background: #211710; border: 1px solid var(--line); padding: clamp(1.25rem, 4vw, 2.4rem); }
+    .guide-nav { background: var(--panel); border-bottom: 1px solid var(--line); }
+    .guide-nav .wrap { display: flex; flex-wrap: wrap; gap: .15rem 1.45rem; padding-block: .55rem; }
+    .guide-nav a { display: inline-flex; align-items: center; min-height: 2.65rem; font-size: .9rem; font-weight: 600; }
+    .sequence { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; padding-inline-start: 1.3rem; margin: 1rem 0; color: var(--muted); }
+    .device { display: block; margin-top: .6rem; color: var(--muted); font-size: .9rem; }
+    .card .actions { margin-top: 1rem; }
+    .card .button { width: 100%; font-size: .9rem; }
+    .faq { display: grid; gap: .65rem; margin-top: 1.2rem; }
+    .print-note { margin-top: 1.1rem; font-size: .9rem; }
     .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
     @media (max-width: 58rem) { .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 40rem) {
       .hero-inner { grid-template-columns: 1fr; }
       .hero-art { display: none; }
       .platforms, .checks { grid-template-columns: 1fr; }
+    }
+    @media print {
+      :root { color-scheme: light; --bg: white; --panel: white; --text: black; --muted: #333; --gold: #4d3212; --line: #aaa; }
+      .top, .guide-nav, .actions, .divider, .hero-art, .foot, .skip, .print-note { display: none !important; }
+      .hero, .card, .deriv, pre, .card p code { background: white; }
+      .wrap { width: 100%; }
+      .hero-inner, .content { display: block; padding-block: .75rem; }
+      .content > section { margin-bottom: 1.6rem; }
+      h1 { font-size: 2.5rem; }
+      .platforms, .checks { grid-template-columns: 1fr; }
+      .card, details { break-inside: avoid; }
+      details:not([open]) > :not(summary) { display: block; }
     }
   </style>
 </head>
@@ -94,7 +121,7 @@
           <h1>Guía de instalación</h1>
           <p class="intro">Elige el archivo para tu equipo, revisa su integridad y sigue los pasos de instalación para Windows o Android.</p>
           <nav class="actions" aria-label="Secciones de la guía">
-            <a class="button" href="#dispositivos">Elegir dispositivo</a>
+            <a class="button" href="#descargas">Elegir descarga</a>
             <a class="button alt" href="#verificar">Verificar el archivo</a>
           </nav>
         </div>
@@ -103,15 +130,31 @@
       <div class="divider" aria-hidden="true"></div>
     </div>
 
+    <nav class="guide-nav" aria-label="Índice">
+      <div class="wrap">
+        <a href="#descargas">Descargas</a>
+        <a href="#verificar">Verificación</a>
+        <a href="#ayuda">Solución de problemas</a>
+        <a href="#deriv">Acceso a Deriv</a>
+      </div>
+    </nav>
+
     <div class="content wrap">
-      <section id="dispositivos" aria-labelledby="dispositivos-titulo">
-        <h2 id="dispositivos-titulo">Instalación por dispositivo</h2>
-        <p class="section-intro">Identifica tu archivo en las <a href="https://github.com/saaqes/icarus-browser/releases/tag/v0.2.13">notas de la versión 0.2.13</a>. Comprueba su integridad antes de abrirlo.</p>
-        <div class="platforms">
+      <section id="descargas" aria-labelledby="dispositivos-titulo">
+        <h2 id="dispositivos-titulo">Descargas e instalación</h2>
+        <p class="section-intro">Elige tu dispositivo. Cada botón te lleva a la sección <strong>Assets</strong> de GitHub, donde puedes identificar el paquete por su nombre exacto.</p>
+        <ol class="sequence">
+          <li>Identifica el paquete</li>
+          <li>Comprueba su SHA-256</li>
+          <li>Sigue los pasos de tu equipo</li>
+        </ol>
+        <div class="platforms" id="dispositivos">
           <article class="card">
             <h3>Windows</h3>
             <p>Windows 10 u 11 de 64 bits · Instalador</p>
             <p><code>ICARUS-Browser-Setup-0.2.13.exe</code></p>
+            <span class="device">Tamaño aproximado · 99,7 MB</span>
+            <div class="actions"><a class="button" href="https://github.com/saaqes/icarus-browser/releases/tag/v0.2.13#assets">Ver instalador de Windows en GitHub</a></div>
             <ol class="steps">
               <li>Compara la suma del instalador con <code>SHA256SUMS.txt</code>.</li>
               <li>Abre el archivo verificado y sigue el asistente cuando Windows permita ejecutarlo.</li>
@@ -122,6 +165,8 @@
             <h3>Windows portátil</h3>
             <p>Windows 10 u 11 de 64 bits · ZIP</p>
             <p><code>ICARUS-Browser-0.2.13-win-x64.zip</code></p>
+            <span class="device">Tamaño aproximado · 137 MB</span>
+            <div class="actions"><a class="button" href="https://github.com/saaqes/icarus-browser/releases/tag/v0.2.13#assets">Ver ZIP portátil en GitHub</a></div>
             <ol class="steps">
               <li>Verifica la suma del ZIP y elige <strong>Extraer todo</strong>.</li>
               <li>Conserva juntos los archivos extraídos y abre la aplicación desde esa carpeta.</li>
@@ -132,6 +177,8 @@
             <h3>Android</h3>
             <p>Android 10 o posterior · APK</p>
             <p><code>ICARUS-Browser-0.2.13-android.apk</code></p>
+            <span class="device">Tamaño aproximado · 2,74 MB</span>
+            <div class="actions"><a class="button" href="https://github.com/saaqes/icarus-browser/releases/tag/v0.2.13#assets">Ver APK de Android en GitHub</a></div>
             <ol class="steps">
               <li>Comprueba la suma con <code>SHA256SUMS-android.txt</code>.</li>
               <li>Busca el APK en <strong>Archivos → Descargas</strong>.</li>
@@ -158,6 +205,25 @@
             <p>La publicación incluye el manifiesto de actualización <code>icarus-update.json</code> y su firma <code>icarus-update.json.sig</code>. En Android, el sistema solicita confirmación antes de instalar una actualización.</p>
           </details>
         </div>
+      </section>
+
+      <section id="ayuda" aria-labelledby="ayuda-titulo">
+        <h2 id="ayuda-titulo">Solución de problemas</h2>
+        <div class="faq">
+          <details open>
+            <summary>¿Qué paquete de Windows me conviene?</summary>
+            <p>El instalador es la opción para usar el navegador desde el menú Inicio. El ZIP portátil se abre desde su carpeta descomprimida. Para confirmar que tu equipo es x64, ve a <strong>Configuración → Sistema → Acerca de → Tipo de sistema</strong>.</p>
+          </details>
+          <details open>
+            <summary>¿Dónde compruebo la versión de Android?</summary>
+            <p>Abre <strong>Ajustes → Acerca del teléfono → Versión de Android</strong>. El nombre del menú puede variar según el fabricante. Este APK requiere Android 10 o posterior.</p>
+          </details>
+          <details open>
+            <summary>¿Qué hago si el archivo no coincide o el sistema lo bloquea?</summary>
+            <p>Si el SHA-256 difiere, borra el archivo y vuelve a comprobar el nombre y la versión en GitHub. Si ves una alerta del sistema o la aplicación se identifica como otro navegador, detente y consulta al editor.</p>
+          </details>
+        </div>
+        <p class="print-note">Para guardar esta guía como PDF, abre <strong>Imprimir</strong> en tu navegador y elige <strong>Guardar como PDF</strong>.</p>
       </section>
 
       <section class="deriv" id="deriv" aria-labelledby="deriv-titulo">
